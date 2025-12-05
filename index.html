@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tamara Gabaraeva – Interactive Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --accent: #0f9cf5;
+      --accent-soft: rgba(15, 156, 245, 0.12);
+      --radius: 14px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+      --transition: 0.25s ease;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f5f5f7;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-soft: #f9fafb;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --chip-bg: #f3f4f6;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --card: #0f172a;
+      --card-soft: rgba(15, 23, 42, 0.9);
+      --border: #1f2937;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --chip-bg: #020617;
+    }
+
+    * { box-sizing: border-box; }
+
+    html[data-theme="light"] body {
+      background: radial-gradient(circle at top, #e0f2ff 0, #f5f5f7 45%, #ffffff 100%);
+    }
+
+    html[data-theme="dark"] body {
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: var(--card-soft);
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      font-size: 12px;
+      padding: 5px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      border-radius: 999px;
+      padding: 6px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: var(--card-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .pdf-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .pdf-btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: var(--card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .pdf-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 24px;
+      margin-bottom: 32px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; }
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 24px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    html[data-theme="light"] .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background:
+        radial-gradient(circle at 0 0, rgba(191, 219, 254, 0.8), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(219, 234, 254, 0.9), transparent 60%);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.17), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(244, 114, 182, 0.13), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title h1 {
+      font-size: 30px;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .hero-role {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .hero-role {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(15, 156, 245, 0.25);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #38bdf8);
+      border-color: transparent;
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(15, 156, 245, 0.35);
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+    }
+
+    .hero-kpis {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill strong { color: var(--text-main); font-weight: 600; }
+
+    .side-card {
+      background: var(--card-soft);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .side-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .side-chip {
+      background: var(--card);
+      border-radius: 999px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .side-chip span { font-weight: 600; color: var(--text-main); }
+
+    .section { margin-bottom: 32px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: var(--card-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      position: relative;
+      border-radius: var(--radius);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 12px 12px 10px;
+      font-size: 13px;
+      cursor: default;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .kpi-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .kpi-desc { color: var(--text-muted); font-size: 12px; }
+
+    .kpi-card[data-mode]::after {
+      content: attr(data-mode);
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    .pill-mini {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 3px 7px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .experience { grid-template-columns: 1fr; }
+    }
+
+    .exp-main {
+      background: var(--card-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 14px 14px 10px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .exp-role {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .exp-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .exp-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .exp-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accordion {
+      border-radius: var(--radius);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .accordion-header {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .accordion-header span {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .accordion-header strong {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-left: 10px;
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      padding: 0 12px;
+    }
+
+    .accordion.open .accordion-body {
+      padding-bottom: 8px;
+      max-height: 400px;
+    }
+
+    .accordion ul {
+      margin: 6px 0 6px 16px;
+      padding: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    .chip-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: var(--chip-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .chip-panel {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      min-height: 40px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: var(--card-soft);
+    }
+
+    .edu-card {
+      background: var(--card-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font-size: 13px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .edu-title { font-weight: 600; margin-bottom: 2px; }
+
+    .edu-meta {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .lang-pill {
+      border-radius: 999px;
+      padding: 4px 7px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: var(--chip-bg);
+    }
+
+    .life-card {
+      background: var(--card-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    footer {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    @media (max-width: 640px) {
+  .page {
+    padding: 12px 10px 32px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  /* Верхняя панель: в столбик */
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .top-left {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .pdf-buttons {
+    width: 100%;
+    justify-content: stretch;
+    gap: 6px;
+  }
+
+  .pdf-btn {
+    flex: 1 1 48%;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 11px;
+    box-shadow: none;
+  }
+
+  /* Шапка резюме */
+  .hero-card {
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+  }
+
+  .hero-title h1 {
+    font-size: 22px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+.hero-role {
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: normal;      /* разрешаем перенос строк */
+    padding: 4px 8px;
+    text-align: left;         /* лучше смотрится на маленьком экране */
+    max-width: 100%;
+  }
+
+  .hero-title {
+    flex-direction: column;   /* имя и роль идут друг под другом */
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+  /* Кнопки — одна под другой, на всю ширину */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* KPI и блоки — более компактно */
+  .hero-kpis {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pill {
+    justify-content: flex-start;
+  }
+
+  .section {
+    margin-bottom: 22px;
+  }
+
+  /* Гриды — в одну колонку, чуть меньше отступы */
+  header {
+    gap: 16px;
+  }
+
+  .experience,
+  .skills-grid {
+    gap: 14px;
+  }
+}
+
+
+    /* ---------- ПЕЧАТЬ / PDF ---------- */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .page {
+        max-width: 800px;
+        margin: 0;
+        padding: 10mm 10mm 10mm;
+      }
+      .top-bar,
+      .theme-btn,
+      .lang-switch,
+      .pdf-buttons {
+        display: none !important;
+      }
+      .hero-card,
+      .side-card,
+      .exp-main,
+      .accordion,
+      .kpi-card,
+      .edu-card,
+      .life-card {
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+      .section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Верхняя панель: язык + тема + "PDF" (печать) -->
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang-btn="en">EN</button>
+          <button class="lang-btn" data-lang-btn="ru">RU</button>
+        </div>
+        <button class="theme-btn" id="themeToggleBtn">🌙 Dark</button>
+      </div>
+      <div class="pdf-buttons">
+        <button class="pdf-btn" id="printEnBtn">
+          Download PDF (EN)
+        </button>
+        <button class="pdf-btn" id="printRuBtn">
+          Скачать PDF (RU)
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <header>
+      <div class="hero-card">
+        <div class="hero-inner">
+          <div class="hero-title">
+            <h1>Tamara Gabaraeva</h1>
+            <div class="hero-role"
+                 data-i18n-en="Project Manager · Head of Sales · Data-Driven"
+                 data-i18n-ru="Project Manager · Руководитель отдела продаж · Data-Driven">
+              Project Manager · Head of Sales · Data-Driven
+            </div>
+          </div>
+          <p class="hero-sub"
+             data-i18n-en="I help companies grow through project management, sales leadership and automation. I love turning chaotic processes into clear workflows and use data to make better decisions."
+             data-i18n-ru="Помогаю компаниям расти за счёт управления проектами, выстраивания продаж и автоматизации. Люблю превращать хаос в понятные процессы и опираюсь на данные в принятии решений.">
+            I help companies grow through project management, sales leadership and automation. I love turning chaotic processes into clear workflows and use data to make better decisions.
+          </p>
+
+          <div class="hero-meta">
+            <span
+              data-i18n-en="Based in Saint Petersburg · open to remote"
+              data-i18n-ru="Проживаю в Санкт-Петербурге · открыта к удалённой работе и переезду">
+              <span class="dot"></span> Based in Saint Petersburg · open to remote
+            </span>
+            <span>📧 <a href="mailto:tgabaraeva27@gmail.com">tgabaraeva27@gmail.com</a></span>
+            <span>📱 <a href="tel:+79110233352">+7 (911) 023-33-52</a></span>
+            <span>
+              in ·
+              <a href="https://linkedin.com/in/tamara-gabaraeva-7609a6251"
+                 target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:tgabaraeva27@gmail.com"
+               data-i18n-en="Contact me"
+               data-i18n-ru="Написать мне">
+              Contact me
+            </a>
+            <button class="btn" id="printCurrentBtn"
+               data-i18n-en="Print"
+               data-i18n-ru="Печать">
+              Print current language
+            </button>
+            <a class="btn"
+               href="https://linkedin.com/in/tamara-gabaraeva-7609a6251"
+               target="_blank" rel="noopener noreferrer"
+               data-i18n-en="View LinkedIn"
+               data-i18n-ru="Открыть LinkedIn">
+              View LinkedIn
+            </a>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="pill">
+              <strong data-i18n-en="3+ yrs" data-i18n-ru="3+ года">3+ yrs</strong>
+              <span data-i18n-en="in project management" data-i18n-ru="в управлении проектами">
+                in project management
+              </span>
+            </div>
+            <div class="pill">
+              <strong data-i18n-en="35%+"
+                      data-i18n-ru="35%+">35%+</strong>
+              <span data-i18n-en="yearly profit growth"
+                    data-i18n-ru="прирост прибыли в год">
+                yearly profit growth
+              </span>
+            </div>
+            <div class="pill">
+              <strong data-i18n-en="40+ people"
+                      data-i18n-ru="40+ человек">40+ people</strong>
+              <span data-i18n-en="team leadership"
+                    data-i18n-ru="в подчинении">
+                team leadership
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="side-title"
+             data-i18n-en="Snapshot"
+             data-i18n-ru="Кратко">
+          Snapshot
+        </div>
+        <div class="side-grid">
+          <div class="side-chip">
+            <span data-i18n-en="Agile / Scrum" data-i18n-ru="Agile / Scrum">
+              Agile / Scrum
+            </span>
+            <span>3 yrs</span>
+          </div>
+          <div class="side-chip">
+            <span data-i18n-en="Power BI" data-i18n-ru="Power BI">Power BI</span>
+            <span data-i18n-en="Dashboards" data-i18n-ru="Дашборды">Dashboards</span>
+          </div>
+          <div class="side-chip">
+            <span data-i18n-en="Departments" data-i18n-ru="Подразделения">Departments</span>
+            <span>5</span>
+          </div>
+          <div class="side-chip">
+            <span data-i18n-en="Languages" data-i18n-ru="Языки">Languages</span>
+            <span>EN / DE / RU</span>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- MODES -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title"
+               data-i18n-en="Focus modes"
+               data-i18n-ru="Фокус-режимы">
+            Focus modes
+          </div>
+          <div class="section-sub"
+               data-i18n-en="Filter my experience by what matters most to you."
+               data-i18n-ru="Отфильтруйте мой опыт под ваши задачи.">
+            Filter my experience by what matters most to you.
+          </div>
+        </div>
+        <div class="mode-toggle" id="modeToggle">
+          <button class="mode-btn active" data-mode="all"
+                  data-i18n-en="All" data-i18n-ru="Все">
+            All
+          </button>
+          <button class="mode-btn" data-mode="pm"
+                  data-i18n-en="Project Management"
+                  data-i18n-ru="Управление проектами">
+            Project Management
+          </button>
+          <button class="mode-btn" data-mode="sales"
+                  data-i18n-en="Sales Leadership"
+                  data-i18n-ru="Управление продажами">
+            Sales Leadership
+          </button>
+          <button class="mode-btn" data-mode="analytics"
+                  data-i18n-en="Analytics &amp; BI"
+                  data-i18n-ru="Аналитика и BI">
+            Analytics &amp; BI
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card" data-mode="pm">
+          <div class="kpi-tag"
+               data-i18n-en="Impact"
+               data-i18n-ru="Результат">
+            Impact
+          </div>
+          <strong data-i18n-en="+35% profit / year"
+                  data-i18n-ru="+35% прибыли в год">
+            +35% profit / year
+          </strong>
+          <div class="kpi-desc"
+               data-i18n-en="Through automation, updated sales scripts and Scrum implementation across teams."
+               data-i18n-ru="За счёт автоматизации, обновления скриптов продаж и внедрения Scrum в работу команд.">
+            Through automation, updated sales scripts and Scrum implementation across teams.
+          </div>
+        </div>
+
+        <div class="kpi-card" data-mode="pm">
+          <div class="kpi-tag"
+               data-i18n-en="Quality"
+               data-i18n-ru="Качество">
+            Quality
+          </div>
+          <strong data-i18n-en="-40% errors"
+                  data-i18n-ru="-40% ошибок">
+            -40% errors
+          </strong>
+          <div class="kpi-desc"
+               data-i18n-en="Launched a quality control department from scratch and co-designed checklists with the team."
+               data-i18n-ru="С нуля запустила отдел контроля качества и разработала чек-листы вместе с командой.">
+            Launched a quality control department from scratch and co-designed checklists with the team.
+          </div>
+        </div>
+
+        <div class="kpi-card" data-mode="sales">
+          <div class="kpi-tag"
+               data-i18n-en="Conversion"
+               data-i18n-ru="Конверсия">
+            Conversion
+          </div>
+          <strong data-i18n-en="+25% lead conversion"
+                  data-i18n-ru="+25% конверсии лидов">
+            +25% lead conversion
+          </strong>
+          <div class="kpi-desc"
+               data-i18n-en="Built new sales funnels and client chatbots to speed up initial responses."
+               data-i18n-ru="Построила новые воронки продаж и запустила клиентские чат-боты для ускорения первичного ответа.">
+            Built new sales funnels and client chatbots to speed up initial responses.
+          </div>
+        </div>
+
+        <div class="kpi-card" data-mode="sales">
+          <div class="kpi-tag"
+               data-i18n-en="Loyalty"
+               data-i18n-ru="Лояльность">
+            Loyalty
+          </div>
+          <strong data-i18n-en="3x faster partner requests"
+                  data-i18n-ru="Запросы партнёров в 3 раза быстрее">
+            3x faster partner requests
+          </strong>
+          <div class="kpi-desc"
+               data-i18n-en="Rolled out a client portal where partners can track and manage their requests."
+               data-i18n-ru="Запустила партнёрский кабинет, где партнёры сами отслеживают и ведут свои заявки.">
+            Rolled out a client portal where partners can track and manage their requests.
+          </div>
+        </div>
+
+        <div class="kpi-card" data-mode="analytics">
+          <div class="kpi-tag"
+               data-i18n-en="Analytics"
+               data-i18n-ru="Аналитика">
+            Analytics
+          </div>
+          <strong data-i18n-en="15% budget saved"
+                  data-i18n-ru="Экономия бюджета ~15%">
+            15% budget saved
+          </strong>
+          <div class="kpi-desc"
+               data-i18n-en="Built Power BI dashboards, analyzed KPIs and identified cost-saving opportunities."
+               data-i18n-ru="Построила дашборды в Power BI, проанализировала KPI и нашла точки экономии бюджета.">
+            Built Power BI dashboards, analyzed KPIs and identified cost-saving opportunities.
+          </div>
+        </div>
+
+        <div class="kpi-card" data-mode="analytics">
+          <div class="kpi-tag"
+               data-i18n-en="Automation"
+               data-i18n-ru="Автоматизация">
+            Automation
+          </div>
+          <strong data-i18n-en="-8h / week"
+                  data-i18n-ru="-8 ч в неделю рутины">
+            -8h / week
+          </strong>
+          <div class="kpi-desc"
+               data-i18n-en="Automated reporting for managers – all statistics now in two clicks instead of manual reports."
+               data-i18n-ru="Автоматизировала отчётность для менеджеров — ключевые показатели теперь в два клика вместо ручных отчётов.">
+            Automated reporting for managers – all statistics now in two clicks instead of manual reports.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title"
+               data-i18n-en="Experience"
+               data-i18n-ru="Опыт">
+            Experience
+          </div>
+          <div class="section-sub"
+               data-i18n-en="Combining strategy with daily operations at InLab Genetics."
+               data-i18n-ru="Соединяю стратегию и операционку в InLab Genetics.">
+            Combining strategy with daily operations at InLab Genetics.
+          </div>
+        </div>
+      </div>
+
+      <div class="experience">
+        <div class="exp-main">
+          <div class="exp-role"
+               data-i18n-en="Head of Sales Department / Project Manager"
+               data-i18n-ru="Руководитель отдела продаж / Project Manager">
+            Head of Sales Department / Project Manager
+          </div>
+          <div class="exp-company"
+               data-i18n-en="InLab Genetics · 2022 – Present"
+               data-i18n-ru="InLab Genetics · 2022 – наст. время">
+            InLab Genetics · 2022 – Present
+          </div>
+          <div class="exp-meta"
+               data-i18n-en="5 teams · retail sales · partners · quality control · automation"
+               data-i18n-ru="5 команд · розничные продажи · партнёры · контроль качества · автоматизация">
+            5 teams · retail sales · partners · quality control · automation
+          </div>
+
+          <div class="badge-row">
+            <div class="badge">Agile / Scrum</div>
+            <div class="badge"
+                 data-i18n-en="Process design"
+                 data-i18n-ru="Проектирование процессов">
+              Process design
+            </div>
+            <div class="badge">Power BI</div>
+            <div class="badge"
+                 data-i18n-en="Cross-functional teams"
+                 data-i18n-ru="Кросс-функциональные команды">
+              Cross-functional teams
+            </div>
+            <div class="badge"
+                 data-i18n-en="Client portal"
+                 data-i18n-ru="Клиентский портал">
+              Client portal
+            </div>
+          </div>
+
+          <p class="exp-note"
+             data-i18n-en="I organize workflows for five teams — from retail sales to quality control — and make sure strategy and day-to-day operations stay aligned."
+             data-i18n-ru="Организую работу пяти команд — от розничных продаж до контроля качества — и слежу, чтобы стратегия совпадала с ежедневной операционкой.">
+            I organize workflows for five teams — from retail sales to quality control — and make sure strategy and day-to-day operations stay aligned.
+          </p>
+        </div>
+
+        <div class="exp-side">
+          <div class="accordion open">
+            <div class="accordion-header">
+              <span data-i18n-en="Stream" data-i18n-ru="Блок">Stream</span>
+              <strong data-i18n-en="Process &amp; Team Management"
+                      data-i18n-ru="Управление процессами и командой">
+                Process &amp; Team Management
+              </strong>
+              <div class="pill-mini">PM</div>
+            </div>
+            <div class="accordion-body">
+              <ul>
+                <li
+                  data-i18n-en="Led a department of 40+ people, keeping focus on priorities even under pressure."
+                  data-i18n-ru="Руководила отделом 40+ человек, удерживая фокус команды на приоритетах даже в условиях высокой нагрузки.">
+                  Led a department of 40+ people, keeping focus on priorities even under pressure.
+                </li>
+                <li
+                  data-i18n-en="Implemented Scrum practices to manage projects and reduce timelines by ~20%."
+                  data-i18n-ru="Внедрила практики Scrum для управления проектами и сократила сроки выполнения задач примерно на 20%.">
+                  Implemented Scrum practices to manage projects and reduce timelines by ~20%.
+                </li>
+                <li
+                  data-i18n-en="Standardized workflows across five teams to make handovers faster and clearer."
+                  data-i18n-ru="Стандартизировала процессы между 5 командами, ускорив и упростив передачу задач.">
+                  Standardized workflows across five teams to make handovers faster and clearer.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-header">
+              <span data-i18n-en="Stream" data-i18n-ru="Блок">Stream</span>
+              <strong data-i18n-en="Automation &amp; Analytics"
+                      data-i18n-ru="Автоматизация и аналитика">
+                Automation &amp; Analytics
+              </strong>
+              <div class="pill-mini">Analytics</div>
+            </div>
+            <div class="accordion-body">
+              <ul>
+                <li
+                  data-i18n-en="Built Power BI dashboards so managers can access key stats in two clicks."
+                  data-i18n-ru="Создала дашборды в Power BI, чтобы менеджеры получали ключевые показатели в два клика.">
+                  Built Power BI dashboards so managers can access key stats in two clicks.
+                </li>
+                <li
+                  data-i18n-en="Analyzed KPIs and helped the company save about 15% of budget."
+                  data-i18n-ru="Проанализировала KPI и помогла сократить расходы примерно на 15% бюджета.">
+                  Analyzed KPIs and helped the company save about 15% of budget.
+                </li>
+                <li
+                  data-i18n-en="Automated routine reporting and internal processes to free up team time."
+                  data-i18n-ru="Автоматизировала регулярную отчётность и часть внутренних процессов, освободив время команды.">
+                  Automated routine reporting and internal processes to free up team time.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <div class="accordion-header">
+              <span data-i18n-en="Stream" data-i18n-ru="Блок">Stream</span>
+              <strong data-i18n-en="Customer &amp; Partner Experience"
+                      data-i18n-ru="Опыт клиентов и партнёров">
+                Customer &amp; Partner Experience
+              </strong>
+              <div class="pill-mini">Sales</div>
+            </div>
+            <div class="accordion-body">
+              <ul>
+                <li
+                  data-i18n-en="Launched client chatbots that tripled response speed to initial inquiries."
+                  data-i18n-ru="Запустила клиентские чат-боты, которые втрое ускорили ответ на первичные запросы.">
+                  Launched client chatbots that tripled response speed to initial inquiries.
+                </li>
+                <li
+                  data-i18n-en="Created a client portal for partners — requests started to be resolved 3x faster."
+                  data-i18n-ru="Создала партнёрский кабинет — заявки партнёров начали закрываться в 3 раза быстрее.">
+                  Created a client portal for partners — requests started to be resolved 3x faster.
+                </li>
+                <li
+                  data-i18n-en="Improved sales funnels, which grew lead conversion by 25%."
+                  data-i18n-ru="Перестроила воронки продаж, что увеличило конверсию лидов на 25%.">
+                  Improved sales funnels, which grew lead conversion by 25%.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title"
+               data-i18n-en="Skills"
+               data-i18n-ru="Навыки">
+            Skills
+          </div>
+          <div class="section-sub"
+               data-i18n-en="Click on any skill to see how I used it in real projects."
+               data-i18n-ru="Нажмите на навык, чтобы увидеть, как я применяю его в реальных задачах.">
+            Click on any skill to see how I used it in real projects.
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.16em;"
+              data-i18n-en="Hard skills"
+              data-i18n-ru="Hard skills">
+            Hard skills
+          </h4>
+          <div class="chip-cloud" id="hardSkills">
+            <button class="chip" data-example="agile">Agile / Scrum</button>
+            <button class="chip" data-example="pm">Project Management</button>
+            <button class="chip" data-example="bi">Power BI / Data</button>
+            <button class="chip" data-example="sql">SQL &amp; automation</button>
+            <button class="chip" data-example="metrics">CAC · LTV · ARPU</button>
+            <button class="chip" data-example="tools">Trello / Bitrix24 / Asana</button>
+          </div>
+
+          <h4 style="margin:14px 0 6px;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.16em;"
+              data-i18n-en="Soft skills"
+              data-i18n-ru="Soft skills">
+            Soft skills
+          </h4>
+          <div class="chip-cloud" id="softSkills">
+            <button class="chip" data-example="leadership">Leadership</button>
+            <button class="chip" data-example="communication">Communication</button>
+            <button class="chip" data-example="problemsolving">Problem-solving</button>
+            <button class="chip" data-example="remote">Remote work</button>
+            <button class="chip" data-example="conflicts">Conflict resolution</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="chip-panel" id="skillExample"
+               data-i18n-en="Hover or click a skill to see a short story of how I used it."
+               data-i18n-ru="Наведите или нажмите на навык, чтобы увидеть короткий пример его применения.">
+            Hover or click a skill to see a short story of how I used it.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title"
+               data-i18n-en="Background"
+               data-i18n-ru="Образование и контекст">
+            Background
+          </div>
+          <div class="section-sub"
+               data-i18n-en="Education, languages and a bit more about me."
+               data-i18n-ru="Образование, языки и немного обо мне.">
+            Education, languages and a bit more about me.
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div>
+          <div class="edu-card">
+            <div class="edu-title"
+                 data-i18n-en="Medical Doctor Degree"
+                 data-i18n-ru="Высшее медицинское образование (врач)">
+              Medical Doctor Degree
+            </div>
+            <div class="edu-meta"
+                 data-i18n-en="Pavlov University &amp; Almazov National Medical Research Center"
+                 data-i18n-ru="ПСПбГМУ им. Павлова и НМИЦ им. Алмазова">
+              Pavlov University &amp; Almazov National Medical Research Center
+            </div>
+            <p
+              data-i18n-en="Trained to analyze large datasets and solve complex problems under stress — skills I now use in business, operations and analytics."
+              data-i18n-ru="Привыкла анализировать большие массивы данных и принимать решения в условиях неопределённости — эти навыки теперь использую в бизнесе, операционке и аналитике.">
+              Trained to analyze large datasets and solve complex problems under stress — skills I now use in business, operations and analytics.
+            </p>
+
+            <div class="edu-title" style="margin-top:8px;"
+                 data-i18n-en="Certificates &amp; self-study"
+                 data-i18n-ru="Сертификаты и самообразование">
+              Certificates &amp; self-study
+            </div>
+            <ul style="margin:4px 0 0 16px;padding:0;color:var(--text-muted);">
+              <li data-i18n-en="Agile &amp; Scrum, Power BI"
+                  data-i18n-ru="Agile &amp; Scrum, Power BI">
+                Agile &amp; Scrum, Power BI
+              </li>
+              <li data-i18n-en="Currently learning DevOps basics to better work with developers"
+                  data-i18n-ru="Осваиваю основы DevOps, чтобы эффективнее работать с разработчиками">
+                Currently learning DevOps basics to better work with developers
+              </li>
+              <li data-i18n-en="Studying BI, SQL and Excel VBA automation"
+                  data-i18n-ru="Изучаю BI, SQL и автоматизацию в Excel через VBA">
+                Studying BI, SQL and Excel VBA automation
+              </li>
+            </ul>
+
+            <div class="lang-row">
+              <div class="lang-pill"
+                   data-i18n-en="English – Advanced (CPE prep)"
+                   data-i18n-ru="Английский – Advanced (подготовка к CPE)">
+                English – Advanced (CPE prep)
+              </div>
+              <div class="lang-pill"
+                   data-i18n-en="German – Goethe B2"
+                   data-i18n-ru="Немецкий – Goethe B2">
+                German – Goethe B2
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="life-card">
+            <strong style="display:block;margin-bottom:4px;"
+                    data-i18n-en="How I work &amp; live"
+                    data-i18n-ru="Как я работаю и живу">
+              How I work &amp; live
+            </strong>
+            <ul style="margin:4px 0 0 16px;padding:0;">
+              <li
+                data-i18n-en="Remote work is my default — comfortable with different time zones."
+                data-i18n-ru="Удалённый формат — мой стандарт, комфортно работаю с разными часовыми поясами.">
+                Remote work is my default — comfortable with different time zones.
+              </li>
+              <li
+                data-i18n-en="Gym twice a week: sports discipline helps me meet deadlines."
+                data-i18n-ru="Хожу в зал два раза в неделю — спортивная дисциплина помогает соблюдать дедлайны.">
+                Gym twice a week: sports discipline helps me meet deadlines.
+              </li>
+              <li
+                data-i18n-en="Two years of therapy: better self-awareness and conflict resolution in teams."
+                data-i18n-ru="Два года терапии — лучше понимаю себя и спокойнее решаю конфликтные ситуации в командах.">
+                Two years of therapy: better self-awareness and conflict resolution in teams.
+              </li>
+              <li
+                data-i18n-en="Philosophy courses: I love seeing systems and connections, just like in business processes."
+                data-i18n-ru="Курсы по философии — люблю видеть системы и связи, как в бизнес-процессах.">
+                Philosophy courses: I love seeing systems and connections, just like in business processes.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      data-i18n-en="Available for roles in project management, operations and data-driven sales leadership."
+      data-i18n-ru="Рассматриваю роли в управлении проектами, операционной деятельности и data-driven управлении продажами.">
+      Available for roles in project management, operations and data-driven sales leadership.
+    </footer>
+  </div>
+
+  <script>
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const kpiCards = document.querySelectorAll(".kpi-card");
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode;
+        modeButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        kpiCards.forEach(card => {
+          if (mode === "all") {
+            card.style.display = "block";
+          } else {
+            const m = card.dataset.mode;
+            card.style.display = m === mode ? "block" : "none";
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll(".accordion-header").forEach(header => {
+      header.addEventListener("click", () => {
+        const acc = header.parentElement;
+        const open = acc.classList.contains("open");
+        document.querySelectorAll(".accordion").forEach(a => a.classList.remove("open"));
+        if (!open) acc.classList.add("open");
+      });
+    });
+
+    const skillExample = document.getElementById("skillExample");
+
+    const examplesEn = {
+      agile:
+        "I used Scrum to manage cross-functional teams and reduce project timelines by about 20%, keeping everyone focused on the sprint goals.",
+      pm:
+        "As Head of Sales / PM, I coordinated five teams, aligned strategy with day-to-day operations and ensured we hit revenue targets.",
+      bi:
+        "I built Power BI dashboards that turned raw data into clear KPIs and helped leadership save around 15% of the budget.",
+      sql:
+        "I self-study SQL and Excel VBA and already automated my first budget file to reduce manual work for the team.",
+      metrics:
+        "I track and improve CAC, LTV, ARPU and retention, using them to evaluate new funnels, campaigns and partner programs.",
+      tools:
+        "I use Trello and Bitrix24 to manage projects and pipelines, and ChatGPT + Excel for quick calculations and idea generation.",
+      leadership:
+        "I led a department of 40+ people, focusing on clear communication, support and transparent expectations for the team.",
+      communication:
+        "I negotiate in English, work with international partners and keep stakeholders updated on progress and risks.",
+      problemsolving:
+        "I find bottlenecks in processes, then redesign workflows or automate parts of them to remove these blockers.",
+      remote:
+        "Remote work is my norm: I am comfortable with async communication, clear documentation and flexible time zones.",
+      conflicts:
+        "Two years of therapy helped me listen better, give feedback more carefully and handle conflicts in a constructive way."
+    };
+
+    const examplesRu = {
+      agile:
+        "Использую Scrum для управления кросс-функциональными командами и сокращения сроков проектов примерно на 20%, удерживая фокус на задачах спринта.",
+      pm:
+        "Как Руководитель отдела продаж / PM координирую работу пяти команд, совмещаю стратегию и ежедневную операционку и слежу за выполнением планов.",
+      bi:
+        "Строю дашборды в Power BI, превращая сырые данные в понятные KPI и помогая руководству принимать решения и экономить бюджет.",
+      sql:
+        "Осваиваю SQL и Excel VBA и уже автоматизировала первый бюджетный файл, чтобы сократить ручную работу команды.",
+      metrics:
+        "Отслеживаю и улучшаю CAC, LTV, ARPU и удержание, использую эти метрики для оценки воронок, кампаний и программ для партнёров.",
+      tools:
+        "Работаю в Trello и Bitrix24 для управления проектами и воронками, использую ChatGPT и Excel для быстрых расчётов и генерации идей.",
+      leadership:
+        "Управляла отделом 40+ человек, выстраивая понятные ожидания, поддержку и прозрачную коммуникацию в команде.",
+      communication:
+        "Веду коммуникацию с партнёрами и командой на русском и английском, регулярно обновляю стейкхолдеров по статусу и рискам.",
+      problemsolving:
+        "Нахожу узкие места в процессах, перестраиваю воронки и автоматизирую рутину, чтобы убрать повторяющиеся проблемы.",
+      remote:
+        "Комфортно работаю в удалённом формате, привыкла к асинхронной коммуникации и подробной фиксации договорённостей.",
+      conflicts:
+        "Терапия помогла мне спокойнее относиться к сложным ситуациям, слушать людей и конструктивно решать конфликты в команде."
+    };
+
+    function attachSkillHandlers(containerId) {
+      const chips = document.querySelectorAll(`#${containerId} .chip`);
+      chips.forEach(chip => {
+        const key = chip.dataset.example;
+        const activate = () => {
+          document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          const lang = document.documentElement.getAttribute("data-lang") || "en";
+          const text = lang === "ru" ? examplesRu[key] || examplesEn[key] : examplesEn[key];
+          if (text) skillExample.textContent = text;
+        };
+        chip.addEventListener("click", activate);
+        chip.addEventListener("mouseenter", activate);
+      });
+    }
+
+    attachSkillHandlers("hardSkills");
+    attachSkillHandlers("softSkills");
+
+    function setLanguage(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.querySelectorAll("[data-i18n-en]").forEach(el => {
+        const text = el.getAttribute(`data-i18n-${lang}`);
+        if (text) el.textContent = text;
+      });
+
+      const activeChip = document.querySelector(".chip.active");
+      if (activeChip) {
+        const key = activeChip.dataset.example;
+        const text = lang === "ru" ? examplesRu[key] || examplesEn[key] : examplesEn[key];
+        if (text) skillExample.textContent = text;
+      } else {
+        const defaultText =
+          lang === "ru"
+            ? "Наведите или нажмите на навык, чтобы увидеть короткий пример его применения."
+            : "Hover or click a skill to see a short story of how I used it.";
+        skillExample.textContent = defaultText;
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
+      });
+    }
+
+    document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.getAttribute("data-lang-btn");
+        setLanguage(lang);
+      });
+    });
+
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+    function applyTheme(theme, save = true) {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (save) {
+        try { localStorage.setItem("theme", theme); } catch (e) {}
+      }
+      if (themeToggleBtn) {
+        themeToggleBtn.textContent = theme === "light" ? "🌙 Dark" : "☀️ Light";
+      }
+    }
+
+    (function initTheme() {
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem("theme"); } catch (e) {}
+      const prefersDark =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initial = storedTheme || (prefersDark ? "dark" : "light");
+      applyTheme(initial, false);
+    })();
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "light" ? "dark" : "light");
+      });
+    }
+
+    // --- Печать / "выгрузка в PDF" ---
+    function printResumeForLang(lang) {
+      const prevLang = document.documentElement.getAttribute("data-lang") || "en";
+      setLanguage(lang);
+      // Небольшая задержка, чтобы текст успел обновиться
+      setTimeout(() => {
+        window.print();
+        // Вернуть язык после печати
+        setTimeout(() => setLanguage(prevLang), 300);
+      }, 100);
+    }
+
+    const printEnBtn = document.getElementById("printEnBtn");
+    const printRuBtn = document.getElementById("printRuBtn");
+    const printCurrentBtn = document.getElementById("printCurrentBtn");
+
+    if (printEnBtn) {
+      printEnBtn.addEventListener("click", () => printResumeForLang("en"));
+    }
+    if (printRuBtn) {
+      printRuBtn.addEventListener("click", () => printResumeForLang("ru"));
+    }
+    if (printCurrentBtn) {
+      printCurrentBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-lang") || "en";
+        printResumeForLang(current);
+      });
+    }
+
+    setLanguage("en");
+  </script>
+</body>
+</html>
